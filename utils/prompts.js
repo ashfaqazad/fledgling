@@ -11,7 +11,7 @@
 
 import { DIFFICULTIES, INTERVIEW_TYPES } from "./interview-options.js";
 
-const DELIMITER_TAGS = ["job_title", "company", "job_description", "tech_stack", "experience", "question", "reference_answer", "candidate_answer"];
+const DELIMITER_TAGS = ["job_title", "company", "job_description", "tech_stack", "experience", "previous_questions", "question", "reference_answer", "candidate_answer"];
 const DELIMITER_PATTERN = new RegExp(`<\\s*/?\\s*(?:${DELIMITER_TAGS.join("|")})\\s*>`, "gi");
 
 /**
@@ -48,7 +48,9 @@ export const QUESTIONS_SCHEMA = {
 /**
  * The question-generation prompt. Optional fields (company, job description,
  * tech stack) are left out when empty. `hasResume` adds instructions to use
- * the attached resume PDF.
+ * the attached resume PDF. `avoidQuestions` (already practiced) and `focus`
+ * (angles to lean toward) keep interviews with the same settings from
+ * repeating each other; see utils/variety.js.
  */
 export function buildQuestionsPrompt({
   jobPosition,
@@ -60,6 +62,8 @@ export function buildQuestionsPrompt({
   interviewType = "technical",
   difficulty = "medium",
   hasResume = false,
+  avoidQuestions = [],
+  focus = [],
 }) {
   const type = INTERVIEW_TYPES[interviewType] ?? INTERVIEW_TYPES.technical;
   const level = DIFFICULTIES[difficulty] ?? DIFFICULTIES.medium;
@@ -78,6 +82,15 @@ export function buildQuestionsPrompt({
       "The candidate's resume is attached. Ask about their real projects, roles and claims where it fits the interview type, and refer to them specifically. Never invent experience the resume doesn't mention."
     );
   }
+  if (focus.length > 0) {
+    instructions.push(`Make this interview different from a generic one: where it fits the role, lean toward ${focus.join("; ")}.`);
+  }
+  const previous = avoidQuestions.map((question) => sanitizeForPrompt(question, 300)).filter(Boolean);
+  if (previous.length > 0) {
+    instructions.push(
+      "The candidate already practiced the questions in <previous_questions>. Write new ones: don't repeat or reword any of them, and prefer topics they didn't cover."
+    );
+  }
 
   const fields = [
     `<job_title>${sanitizeForPrompt(jobPosition, 200)}</job_title>`,
@@ -85,6 +98,7 @@ export function buildQuestionsPrompt({
     jobDescription && `<job_description>${sanitizeForPrompt(jobDescription, 5000)}</job_description>`,
     techStacks && `<tech_stack>${sanitizeForPrompt(techStacks, 500)}</tech_stack>`,
     `<experience>${sanitizeForPrompt(jobExperience, 3)} years</experience>`,
+    previous.length > 0 && `<previous_questions>\n${previous.map((question) => `- ${question}`).join("\n")}\n</previous_questions>`,
   ].filter(Boolean);
 
   return [instructions.join("\n"), fields.join("\n")].join("\n\n");

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Fresh questions every time.** A new interview with the same role and settings no longer repeats the last one. The questions you already practiced for that kind of role are sent to Gemini as questions not to repeat, and each interview leans toward a few angles picked at random (for example debugging, trade-offs or testing). The report page has a **New questions** button: same settings, a new set of questions. **Practice again** still repeats the same questions, so you can try to beat your score.
+
 - **Verdict, a sandboxed code judge in Go** ([`verdict/`](verdict/), in progress). This is Stage A of [its spec](verdict/docs/SPEC.md). A runner compiles and runs C++17 submissions inside locked-down Docker containers: no network, a read-only filesystem, a non-root user without capabilities, and limits on CPU, memory, processes and output. Results come back signed with HMAC. It also adds the `verdictctl` CLI and the first problem of the bank, Budget Windows. It is tested with the race detector, fuzzing and Docker integration tests on x64 and arm64. The coding round in the app will use it in a later release.
 - **A coding-round preview on the landing page.** It shows a real local run of Verdict and links to its code. The judge isn't on the live site yet, because it needs a server that can run Docker.
 - **Plans on the landing page.** Free is everything live today. Pro (coming soon) adds coding rounds, AI review of your code, core CS packs and longer interviews. Campus (planned) is for placement cells. Pro and Campus have no price and no checkout: nothing is for sale. [docs/PLANS.md](docs/PLANS.md) has the details.
