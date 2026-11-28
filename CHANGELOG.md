@@ -41,6 +41,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tapping a text field no longer zooms the page on iPhones: fields use 16px text on phones, Clerk's included. Hover effects no longer stick after a tap on touch screens.
 - Pages no longer crash on the next click after Chrome's Translate or a browser extension has changed their text.
 
+### Security
+
+- **esbuild advisory ([GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99)).** drizzle-kit pulled in esbuild 0.18.20 through its deprecated `@esbuild-kit` loader. An npm `overrides` entry moves it to the patched esbuild 0.25 that drizzle-kit already installs, and `npm audit` is clean again. It only affected development tools, never the live site.
+
 ## [1.2.0] - 2026-11-22
 
 Voice answers are now transcribed by Gemini, which is far more accurate than the browser’s speech recognition for accents and technical terms, and they work in every modern browser.
