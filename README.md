@@ -44,7 +44,7 @@ Practice job interviews with an AI interviewer. Get questions tailored to your r
 **Feedback**
 - **Instant rubric scoring** after every answer: relevance, depth, structure and communication (1 to 5), what worked, what to improve, and a **stronger version of your own answer**.
 - **Delivery analytics** for spoken answers: speaking time, words per minute and filler words.
-- An **AI coaching report** for each interview: a readiness verdict, patterns across your answers, and a three-step practice plan. Save it as a PDF, or *Practice again* with the same questions.
+- An **AI coaching report** for each interview: a readiness verdict, patterns across your answers, and a three-step practice plan. Save it as a PDF, *Practice again* with the same questions, or get *New questions* with the same settings. New interviews avoid the questions you already practiced for that role.
 
 **Progress**
 - A dashboard with your average score, practice streak, score trend chart, skill averages, a 12-week activity heatmap, and "what to do next" suggestions.
@@ -178,7 +178,7 @@ Run `npm run db:migrate` against your database once before the first deploy.
 ## Project structure
 
 ```
-actions/interview.js     Server actions: create, answer, report, retake, delete, export (auth, ownership, limits)
+actions/interview.js     Server actions: create, new questions, answer, report, retake, delete, export (auth, ownership, limits)
 app/
   page.js                Landing page (static)
   (auth)/                Sign-in and sign-up
@@ -201,6 +201,7 @@ utils/
   auth.js, usage.js, db.js  Viewer, daily limits, database client (server-only)
   prompts.js             Prompts and response schemas, with prompt-injection fencing
   interview-options.js   Interview types, difficulty, templates and form validation
+  variety.js             Keeps interviews with the same settings from repeating questions
   report.js, progress.js, speech.js  Scoring, reports, dashboard stats, delivery metrics
   __tests__/             Unit tests
 proxy.js                 Clerk middleware for the dashboard, sign-in and sign-up; requires sign-in for /dashboard

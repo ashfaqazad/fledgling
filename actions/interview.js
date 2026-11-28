@@ -23,7 +23,7 @@ import { toLegacyDateString } from "@/utils/dates";
 import { getDb } from "@/utils/db";
 import { readAudio } from "@/utils/audio";
 import { aiErrorMessage, generateJson, transcribeAudio } from "@/utils/gemini";
-import { parseInterviewSettings } from "@/utils/interview-options";
+import { QUESTION_COUNT, parseInterviewSettings } from "@/utils/interview-options";
 import { limitReachedMessage } from "@/utils/limits";
 import {
   FEEDBACK_SCHEMA,
@@ -36,7 +36,14 @@ import {
   cleanTranscript,
   questionsSchema,
 } from "@/utils/prompts";
-import { getAllUserData, getAnswersForInterview, getOwnedInterview, getOwnedInterviewWithAnswers, ownedBy } from "@/utils/queries";
+import {
+  getAllUserData,
+  getAnswersForInterview,
+  getOwnedInterview,
+  getOwnedInterviewWithAnswers,
+  getRecentInterviews,
+  ownedBy,
+} from "@/utils/queries";
 import { normalizeQuestions, parseInterviewQuestions } from "@/utils/questions";
 import { answersSignature, latestAnswersByIndex, normalizeReport, normalizeReview } from "@/utils/report";
 import { readResume } from "@/utils/resume";
@@ -44,6 +51,7 @@ import { isTransientNetworkError } from "@/utils/retry";
 import { MockInterview, UsageCounter, UserAnswer } from "@/utils/schema";
 import { analyzeAnswer } from "@/utils/speech";
 import { consumeDailyQuota, refundDailyQuota } from "@/utils/usage";
+import { pickFocusAngles, questionsToAvoid } from "@/utils/variety";
 
 // ---------------------------------------------------------------------------
 // Helpers (not exported, so the browser can't call them)
@@ -76,6 +84,97 @@ async function guard(label, body) {
   }
 }
 
+/**
+ * Questions the viewer already practiced in interviews like `settings`, so a
+ * new interview doesn't repeat them (utils/variety.js). `alsoAvoid` are
+ * interviews to include whatever their age. A failed read only means less
+ * variety, never a failed interview.
+ */
+async function practicedQuestions(viewer, settings, alsoAvoid = []) {
+  try {
+    return questionsToAvoid([...alsoAvoid, ...(await getRecentInterviews(viewer, 15))], settings);
+  } catch (error) {
+    console.error("[questions] reading earlier interviews failed:", error);
+    return questionsToAvoid(alsoAvoid, settings);
+  }
+}
+
+/**
+ * Writes questions for validated `settings` with Gemini and saves them as a
+ * new interview. Counts against the daily interview limit, refunded when
+ * Gemini fails. Returns `{ mockId }` or `{ error }`.
+ */
+async function writeInterview({ viewer, settings, resumeFile = null, avoidQuestions = [] }) {
+  const { jobPosition, company, techStacks, jobDescription, jobExperience, interviewType, difficulty, questionCount } = settings;
+
+  const quota = await consumeDailyQuota(viewer.id, "interview");
+  if (!quota.allowed) return { error: limitReachedMessage("interview", quota.limit) };
+
+  let questions;
+  try {
+    const reply = await generateJson({
+      system: INTERVIEWER_SYSTEM_PROMPT,
+      prompt: buildQuestionsPrompt({
+        jobPosition,
+        company,
+        jobDescription,
+        techStacks,
+        jobExperience,
+        questionCount,
+        interviewType,
+        difficulty,
+        hasResume: Boolean(resumeFile),
+        avoidQuestions,
+        focus: pickFocusAngles(interviewType),
+      }),
+      files: resumeFile ? [resumeFile] : [],
+      schema: questionsSchema(questionCount),
+      // Above the usual 0.7: the same settings shouldn't give the same interview.
+      temperature: 0.9,
+      maxOutputTokens: 8192,
+      timeoutMs: 40_000,
+    });
+    questions = normalizeQuestions(reply).slice(0, questionCount);
+  } catch (error) {
+    console.error("[interview] Gemini request failed:", error);
+    await refundDailyQuota(viewer.id, "interview");
+    return { error: aiErrorMessage(error) };
+  }
+
+  // Validate BEFORE saving, so a bad AI response never creates an empty interview.
+  if (questions.length === 0) {
+    await refundDailyQuota(viewer.id, "interview");
+    return { error: "The AI didn't return any questions. Please try again." };
+  }
+
+  const now = new Date();
+  const mockId = randomUUID();
+  try {
+    await getDb()
+      .insert(MockInterview)
+      .values({
+        mockId,
+        jsonMockResp: JSON.stringify(questions),
+        jobPosition,
+        jobDescription,
+        techStacks,
+        jobExperience,
+        interviewType,
+        difficulty,
+        company: company || null,
+        resumeUsed: Boolean(resumeFile),
+        userId: viewer.id,
+        createdBy: viewer.email ?? viewer.id,
+        createdAt: toLegacyDateString(now),
+        createdOn: now,
+      });
+  } catch (error) {
+    console.error("[interview] database insert failed:", error);
+    return { error: "Could not save the interview. Please try again." };
+  }
+  return { mockId };
+}
+
 // ---------------------------------------------------------------------------
 // Actions
 // ---------------------------------------------------------------------------
@@ -97,75 +196,20 @@ async function createInterviewUnguarded(formData) {
 
   const settings = parseInterviewSettings(formData);
   if (!settings.ok) return fail(settings.error);
-  const { jobPosition, company, techStacks, jobDescription, jobExperience, interviewType, difficulty, questionCount } = settings.values;
 
   const resume = await readResume(typeof formData?.get === "function" ? formData.get("resume") : null);
   if (!resume.ok) return fail(resume.error);
 
-  const quota = await consumeDailyQuota(viewer.id, "interview");
-  if (!quota.allowed) return fail(limitReachedMessage("interview", quota.limit));
-
-  let questions;
-  try {
-    const reply = await generateJson({
-      system: INTERVIEWER_SYSTEM_PROMPT,
-      prompt: buildQuestionsPrompt({
-        jobPosition,
-        company,
-        jobDescription,
-        techStacks,
-        jobExperience,
-        questionCount,
-        interviewType,
-        difficulty,
-        hasResume: Boolean(resume.file),
-      }),
-      files: resume.file ? [resume.file] : [],
-      schema: questionsSchema(questionCount),
-      maxOutputTokens: 8192,
-      timeoutMs: 40_000,
-    });
-    questions = normalizeQuestions(reply).slice(0, questionCount);
-  } catch (error) {
-    console.error("[createInterview] Gemini request failed:", error);
-    await refundDailyQuota(viewer.id, "interview");
-    return fail(aiErrorMessage(error));
-  }
-
-  // Validate BEFORE saving, so a bad AI response never creates an empty interview.
-  if (questions.length === 0) {
-    await refundDailyQuota(viewer.id, "interview");
-    return fail("The AI didn't return any questions. Please try again.");
-  }
-
-  const now = new Date();
-  const mockId = randomUUID();
-  try {
-    await getDb()
-      .insert(MockInterview)
-      .values({
-        mockId,
-        jsonMockResp: JSON.stringify(questions),
-        jobPosition,
-        jobDescription,
-        techStacks,
-        jobExperience,
-        interviewType,
-        difficulty,
-        company: company || null,
-        resumeUsed: Boolean(resume.file),
-        userId: viewer.id,
-        createdBy: viewer.email ?? viewer.id,
-        createdAt: toLegacyDateString(now),
-        createdOn: now,
-      });
-  } catch (error) {
-    console.error("[createInterview] database insert failed:", error);
-    return fail("Could not save the interview. Please try again.");
-  }
+  const result = await writeInterview({
+    viewer,
+    settings: settings.values,
+    resumeFile: resume.file,
+    avoidQuestions: await practicedQuestions(viewer, settings.values),
+  });
+  if (result.error) return fail(result.error);
 
   revalidatePath("/dashboard");
-  return { success: true, mockId };
+  return { success: true, mockId: result.mockId };
 }
 
 /** Deletes an interview and its answers, if the current user owns it. */
@@ -432,6 +476,45 @@ async function prepareReport(viewer, interview) {
   } catch (error) {
     console.error("[report] preparing the report failed:", error);
   }
+}
+
+/**
+ * A new interview with the same settings as `mockId` and a fresh set of
+ * questions, avoiding the ones already practiced for this kind of role. The
+ * resume, if one was used, is never stored, so the new questions can't be
+ * tailored to it. Counts as a new interview against the daily limit.
+ */
+export async function newQuestions(mockId) {
+  return guard("newQuestions", () => newQuestionsUnguarded(mockId));
+}
+
+async function newQuestionsUnguarded(mockId) {
+  const viewer = await getViewer();
+  const interview = await getOwnedInterview(viewer, mockId);
+  if (!interview) return fail("Interview not found.");
+
+  const asked = parseInterviewQuestions(interview.jsonMockResp).length || QUESTION_COUNT.default;
+  const settings = parseInterviewSettings({
+    jobPosition: interview.jobPosition,
+    company: interview.company ?? "",
+    techStacks: interview.techStacks,
+    jobDescription: interview.jobDescription,
+    jobExperience: interview.jobExperience,
+    interviewType: interview.interviewType ?? "technical",
+    difficulty: interview.difficulty ?? "medium",
+    questionCount: String(Math.min(QUESTION_COUNT.max, Math.max(QUESTION_COUNT.min, asked))),
+  });
+  if (!settings.ok) return fail(`This interview's settings can't be reused: ${settings.error} Create a new interview instead.`);
+
+  const result = await writeInterview({
+    viewer,
+    settings: settings.values,
+    avoidQuestions: await practicedQuestions(viewer, settings.values, [interview]),
+  });
+  if (result.error) return fail(result.error);
+
+  revalidatePath("/dashboard");
+  return { success: true, mockId: result.mockId };
 }
 
 /** Starts a new attempt with the same questions and settings. No AI request is needed. */

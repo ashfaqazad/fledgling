@@ -100,6 +100,27 @@ export async function getDashboardRows(viewer) {
   return { interviews, answers };
 }
 
+/**
+ * `viewer`'s most recent interviews (newest first), with just what's needed to
+ * avoid repeating questions in a new one (see utils/variety.js).
+ */
+export async function getRecentInterviews(viewer, limit = 15) {
+  if (!viewer) return [];
+  return withRetry(() =>
+    getDb()
+      .select({
+        jobPosition: MockInterview.jobPosition,
+        techStacks: MockInterview.techStacks,
+        interviewType: MockInterview.interviewType,
+        jsonMockResp: MockInterview.jsonMockResp,
+      })
+      .from(MockInterview)
+      .where(ownedBy(viewer))
+      .orderBy(desc(MockInterview.id))
+      .limit(limit)
+  );
+}
+
 /** Everything stored for `viewer`: interviews with their answers. Used for data export. */
 export async function getAllUserData(viewer) {
   const interviews = await withRetry(() =>

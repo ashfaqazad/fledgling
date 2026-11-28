@@ -18,7 +18,7 @@ import { answersSignature, latestAnswersByIndex, normalizeReview, reportWaitMs, 
 import { formatDuration } from "@/utils/speech";
 
 import AiReport from "./_components/AiReport";
-import { PrintButton, RetakeButton } from "./_components/ReportActions";
+import { NewQuestionsButton, PrintButton, RetakeButton } from "./_components/ReportActions";
 
 export const metadata = { title: "Interview report" };
 
@@ -186,6 +186,7 @@ export default async function InterviewReportPage({ params }) {
             )}
             {rows.length > 0 && <PrintButton />}
             <RetakeButton mockId={interview.mockId} />
+            <NewQuestionsButton mockId={interview.mockId} resumeUsed={interview.resumeUsed} />
           </div>
         }
       />
