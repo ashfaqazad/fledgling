@@ -1,8 +1,11 @@
 import { SignIn } from "@clerk/nextjs";
 
+import { NOINDEX } from "@/utils/seo";
+
 import { AuthShell } from "../../_components/AuthShell";
 
-export const metadata = { title: "Sign in" };
+// Only a sign-in form: kept out of search results so the home page ranks instead.
+export const metadata = { title: "Sign in", robots: NOINDEX };
 
 export default function SignInPage() {
   return (

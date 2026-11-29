@@ -157,6 +157,7 @@ Run `npm run db:migrate` against your database once before the first deploy.
 | `GEMINI_TRANSCRIBE_MODELS` | No | Gemini models for transcribing voice answers (default `gemini-3.5-transcribe,gemini-3.5-flash-lite,gemini-2.5-flash`) |
 | `AI_DAILY_LIMIT_INTERVIEWS`, `AI_DAILY_LIMIT_ANSWERS`, `AI_DAILY_LIMIT_REPORTS`, `AI_DAILY_LIMIT_TRANSCRIPTIONS` | No | Per-user daily AI limits (defaults 10, 100, 30, 300; `0` turns a limit off) |
 | `NEXT_PUBLIC_SITE_URL` | No | Public URL, only needed with a custom domain |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | No | The `content` value of the "HTML tag" from Google Search Console or Bing Webmaster Tools, to prove you own the site (read at build time) |
 
 > [!WARNING]
 > Never put a secret in a variable that starts with `NEXT_PUBLIC_`. Next.js copies those values into the JavaScript sent to every visitor.
@@ -202,6 +203,7 @@ utils/
   prompts.js             Prompts and response schemas, with prompt-injection fencing
   interview-options.js   Interview types, difficulty, templates and form validation
   variety.js             Keeps interviews with the same settings from repeating questions
+  seo.js                 Page titles, canonical links, link previews, sitemap pages and structured data
   report.js, progress.js, speech.js  Scoring, reports, dashboard stats, delivery metrics
   __tests__/             Unit tests
 proxy.js                 Clerk middleware for the dashboard, sign-in and sign-up; requires sign-in for /dashboard

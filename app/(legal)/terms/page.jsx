@@ -1,16 +1,18 @@
 import { A, H2, List, P, PageTitle } from "@/components/site/Prose";
+import { LEGAL_UPDATED, pageMetadata } from "@/utils/seo";
 import { SITE } from "@/utils/site";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/terms",
   title: "Terms of use",
-  description: "The rules for using AI Mock Interview.",
-  alternates: { canonical: "/terms" },
-};
+  description:
+    "The rules for using AI Mock Interview: your account, acceptable use, your content, the daily AI limits, and what AI feedback can and can't tell you.",
+});
 
 export default function TermsPage() {
   return (
     <article>
-      <PageTitle title="Terms of use" updated="22 November 2026" />
+      <PageTitle title="Terms of use" updated={LEGAL_UPDATED.terms} />
 
       <P>
         These terms cover your use of this hosted version of AI Mock Interview. By creating an account or using the app, you agree to them.

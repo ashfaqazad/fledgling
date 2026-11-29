@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { NavigationProgress } from "@/components/site/NavigationProgress";
 import { OfflineNotice } from "@/components/site/OfflineNotice";
 import { SmoothnessGuard } from "@/components/site/SmoothnessGuard";
+import { BASE_OPEN_GRAPH, HOME_TITLE, siteVerification } from "@/utils/seo";
 import { SITE, getSiteUrl } from "@/utils/site";
 import "./globals.css";
 
@@ -47,30 +48,23 @@ p.removeChild=function(child){if(child&&child.parentNode!==this)return child;ret
 p.insertBefore=function(node,ref){if(ref&&ref.parentNode!==this)return insert.call(this,node,null);return insert.apply(this,arguments)};
 })();`;
 
+// Defaults for every page. Public pages add their own canonical link and link
+// previews with pageMetadata() (utils/seo.js). No URL here: a page that
+// doesn't set one (sign-in, say) would otherwise be shared as the home page.
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${SITE.name} · ${SITE.tagline}`,
+    default: HOME_TITLE,
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: SITE.keywords,
-  authors: [{ name: "Yuvraj Tiwary" }],
-  creator: "Yuvraj Tiwary",
-  openGraph: {
-    type: "website",
-    siteName: SITE.name,
-    title: `${SITE.name} · ${SITE.tagline}`,
-    description: SITE.description,
-    url: "/",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE.name} · ${SITE.tagline}`,
-    description: SITE.description,
-  },
+  authors: [SITE.author],
+  creator: SITE.author.name,
+  openGraph: { ...BASE_OPEN_GRAPH, title: HOME_TITLE, description: SITE.description },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: SITE.description },
+  verification: siteVerification(),
   appleWebApp: {
     capable: true,
     title: SITE.name,

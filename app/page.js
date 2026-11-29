@@ -39,7 +39,10 @@ import { Button } from "@/components/ui/button";
 import { PauseWhenHidden } from "@/components/ui/pause-when-hidden";
 import { RevealObserver } from "@/components/ui/reveal-observer";
 import { cn } from "@/lib/utils";
-import { SITE } from "@/utils/site";
+import { homeStructuredData, pageMetadata, toJsonLd } from "@/utils/seo";
+import { SITE, getSiteUrl } from "@/utils/site";
+
+export const metadata = pageMetadata({ path: "/" });
 
 const VERDICT_CODE_URL = `${SITE.repoUrl}/tree/main/verdict`;
 const VERDICT_DESIGN_URL = `${SITE.repoUrl}/blob/main/verdict/docs/DESIGN.md`;
@@ -213,7 +216,12 @@ const PLANS = [
 
 const TECH = ["Next.js 16", "React 19", "Google Gemini", "Clerk", "Neon Postgres", "Drizzle ORM", "Tailwind CSS", "Vercel", "Go", "Docker"];
 
+/** Also sent to search engines as structured data (utils/seo.js), so keep the answers plain text. */
 const FAQS = [
+  {
+    q: "What is an AI mock interview?",
+    a: "A practice interview with an AI interviewer. You choose the role, the kind of interview and the difficulty, and it asks questions the way a real interviewer would. Every answer is scored with specific feedback, so you can rehearse as often as you like before the real one.",
+  },
   {
     q: "Is it free?",
     a: "Yes, everything on the site is free. To keep the shared AI service available for everyone, each account gets a generous daily allowance: 10 new interviews and 100 answer reviews a day. Pro and Campus plans are planned, but nothing is for sale yet and there's no checkout.",
@@ -266,6 +274,8 @@ function Accent({ children, ember = false }) {
 export default function LandingPage() {
   return (
     <>
+      {/* Structured data: what the site is, for search engines. Static text, escaped by toJsonLd. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(homeStructuredData(getSiteUrl(), FAQS)) }} />
       <SiteHeader />
       <RevealObserver />
       <main id="main">
@@ -295,8 +305,8 @@ export default function LandingPage() {
               className="mx-auto mt-7 max-w-xl animate-fade-up text-base leading-relaxed text-muted-foreground sm:text-lg"
               style={{ animationDelay: "160ms" }}
             >
-              Realistic questions for your role and resume. Answer out loud or by typing, get scored on four skills after every answer, and
-              finish with a coaching plan.
+              AI mock interviews with realistic questions for your role and resume. Answer out loud or by typing, get scored on four skills after
+              every answer, and finish with a coaching plan.
             </p>
 
             <div className="mt-10 flex animate-fade-up flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
