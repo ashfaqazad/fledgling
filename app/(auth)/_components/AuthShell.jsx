@@ -66,8 +66,8 @@ export function AuthShell({ children }) {
 
         <p className="relative text-sm text-muted-foreground">
           Free and open source.{" "}
-          <Link href="/" className="text-foreground underline-offset-4 hover:underline">
-            Learn more
+          <Link href="/#how-it-works" className="text-foreground underline-offset-4 hover:underline">
+            See how it works
           </Link>
         </p>
       </section>

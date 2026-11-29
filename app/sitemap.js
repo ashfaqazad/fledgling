@@ -1,20 +1,13 @@
+import { SITEMAP_PAGES } from "@/utils/seo";
 import { getSiteUrl } from "@/utils/site";
 
-/** Public pages only; everything under /dashboard requires sign-in. */
-const PUBLIC_PATHS = [
-  { path: "", priority: 1, changeFrequency: "weekly" },
-  { path: "/sign-up", priority: 0.6, changeFrequency: "yearly" },
-  { path: "/sign-in", priority: 0.4, changeFrequency: "yearly" },
-  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
-  { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
-];
-
+/** sitemap.xml: the public pages with content of their own (utils/seo.js). */
 export default function sitemap() {
   const siteUrl = getSiteUrl();
-  const lastModified = new Date();
-  return PUBLIC_PATHS.map(({ path, priority, changeFrequency }) => ({
+  const builtAt = new Date();
+  return SITEMAP_PAGES.map(({ path, lastModified, changeFrequency, priority }) => ({
     url: `${siteUrl}${path}`,
-    lastModified,
+    lastModified: lastModified ? new Date(`${lastModified}T00:00:00Z`) : builtAt,
     changeFrequency,
     priority,
   }));

@@ -2,11 +2,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
+import { SHARE_IMAGE } from "@/utils/seo";
 import { SITE } from "@/utils/site";
 
 // The preview card shown when a link to the site is shared (LinkedIn, Slack, X...).
-export const alt = `${SITE.name}: ${SITE.tagline}`;
-export const size = { width: 1200, height: 630 };
+// Pages with their own link previews point at it through SHARE_IMAGE (utils/seo.js).
+export const alt = SHARE_IMAGE.alt;
+export const size = { width: SHARE_IMAGE.width, height: SHARE_IMAGE.height };
 export const contentType = "image/png";
 
 const CHIPS = ["Tailored questions", "Voice or typed answers", "Scored feedback", "Progress tracking"];

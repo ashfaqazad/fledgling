@@ -1,5 +1,8 @@
 /** Long-form text styles for the legal pages, without a typography plugin. */
 
+import { formatDate } from "@/utils/seo";
+
+/** The page heading. `updated` is the date the page last changed, as YYYY-MM-DD. */
 export function PageTitle({ title, updated }) {
   return (
     <header className="mb-12 animate-page-in">
@@ -8,7 +11,9 @@ export function PageTitle({ title, updated }) {
         Legal
       </p>
       <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">{title}</h1>
-      <p className="mt-4 text-sm text-muted-foreground">Last updated {updated}</p>
+      <p className="mt-4 text-sm text-muted-foreground">
+        Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+      </p>
       <div className="hairline mt-10" />
     </header>
   );

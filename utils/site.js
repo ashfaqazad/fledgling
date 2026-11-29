@@ -5,19 +5,24 @@
 
 export const SITE = {
   name: "AI Mock Interview",
-  tagline: "Practice interviews with instant AI feedback",
+  // The home page title is "name · tagline": keep it within about 60 characters, where Google cuts titles off.
+  tagline: "Free interview practice with AI feedback",
+  // Search results show about 155 characters of a description.
   description:
-    "Practice job interviews with an AI interviewer. Get questions tailored to your role and resume, answer out loud or by typing, and get scored feedback on every answer.",
+    "Free AI mock interviews for any role. Get questions tailored to your resume, answer out loud or by typing, and get scored feedback on every answer.",
   repoUrl: "https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview",
+  author: { name: "Yuvraj Tiwary", url: "https://github.com/yuvrajtiwary-bitmesraece" },
   keywords: [
+    "AI mock interview",
     "mock interview",
+    "free mock interview",
     "AI interview practice",
     "interview preparation",
-    "behavioral interview",
     "technical interview",
+    "behavioral interview",
     "system design interview",
+    "HR interview",
     "interview feedback",
-    "Gemini",
   ],
   themeColor: "#09090b",
 };

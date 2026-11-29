@@ -1,8 +1,11 @@
 import { SignUp } from "@clerk/nextjs";
 
+import { NOINDEX } from "@/utils/seo";
+
 import { AuthShell } from "../../_components/AuthShell";
 
-export const metadata = { title: "Create your account" };
+// Only a sign-up form: kept out of search results so the home page ranks instead.
+export const metadata = { title: "Create your account", robots: NOINDEX };
 
 export default function SignUpPage() {
   return (

@@ -1,16 +1,17 @@
 import { A, H2, List, P, PageTitle } from "@/components/site/Prose";
+import { LEGAL_UPDATED, pageMetadata } from "@/utils/seo";
 import { SITE } from "@/utils/site";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy policy",
   description: "What AI Mock Interview stores, what it never stores, and how to export or delete your data.",
-  alternates: { canonical: "/privacy" },
-};
+});
 
 export default function PrivacyPage() {
   return (
     <article>
-      <PageTitle title="Privacy policy" updated="22 November 2026" />
+      <PageTitle title="Privacy policy" updated={LEGAL_UPDATED.privacy} />
 
       <P>
         AI Mock Interview is a free, open-source tool for practicing job interviews. This page explains what data the app handles, why, and the
