@@ -18,7 +18,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/protocol"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/protocol"
 )
 
 // Config holds what differs between the sandbox and the tests.

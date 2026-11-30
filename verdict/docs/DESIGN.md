@@ -4,7 +4,7 @@
 
 ## Where Verdict lives
 
-Verdict is the `verdict/` directory of the AI Mock Interview repository, a Go module of its own, rather than a separate repository. The spec asks for a public, MIT-licensed repository, and this one is. Keeping the judge next to the app that uses it means one place to look, one changelog and one issue tracker. The [Verdict workflow](../../.github/workflows/verdict.yml) only runs when `verdict/` changes, and `.vercelignore` keeps the directory out of the app's Vercel deployments.
+Verdict is the `verdict/` directory of the Fledgling repository, a Go module of its own, rather than a separate repository. The spec asks for a public, MIT-licensed repository, and this one is. Keeping the judge next to the app that uses it means one place to look, one changelog and one issue tracker. The [Verdict workflow](../../.github/workflows/verdict.yml) only runs when `verdict/` changes, and `.vercelignore` keeps the directory out of the app's Vercel deployments.
 
 ## Test inputs are streamed, not mounted
 

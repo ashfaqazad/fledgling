@@ -21,9 +21,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/problems"
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/protocol"
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/sandbox"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/problems"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/protocol"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/sandbox"
 )
 
 // Mode selects the tests a submission runs.

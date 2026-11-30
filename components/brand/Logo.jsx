@@ -40,8 +40,9 @@ export function Logo({ href = "/", showName = true, className, nameClassName }) 
     >
       <LogoMark className="transition-transform duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-105" />
       {showName && (
-        <span className={cn("whitespace-nowrap text-[15px] font-semibold tracking-tight text-foreground", nameClassName)}>
-          AI Mock <span className="font-serif text-[17px] font-normal italic tracking-normal">Interview</span>
+        // The wordmark: the name in the serif italic accent face (SITE.name, "Fledgling").
+        <span className={cn("whitespace-nowrap font-serif text-[21px] italic leading-none tracking-normal text-foreground", nameClassName)}>
+          {SITE.name}
         </span>
       )}
     </Link>

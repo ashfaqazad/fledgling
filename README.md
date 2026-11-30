@@ -1,18 +1,20 @@
-# AI Mock Interview
+# Fledgling
 
-Practice job interviews with an AI interviewer. Get questions tailored to your role and resume, answer out loud or by typing, get scored on four skills after every answer, and finish with a coaching plan.
+Free AI mock interviews. Get questions tailored to your role and resume, answer out loud or by typing, get scored on four skills after every answer, and finish with a coaching plan.
 
-[![CI](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/actions/workflows/ci.yml/badge.svg)](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/actions/workflows/ci.yml)
-[![Verdict](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/actions/workflows/verdict.yml/badge.svg)](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/actions/workflows/verdict.yml)
-[![CodeQL](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/actions/workflows/codeql.yml/badge.svg)](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/actions/workflows/codeql.yml)
-[![Latest release](https://img.shields.io/github/v/release/yuvrajtiwary-bitmesraece/AI-Mock-Interview?sort=semver)](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/releases)
+A fledgling is a young bird practicing to fly, and this is where you practice before the real interview. Fledgling is the sibling of [**EarlyBird**](https://github.com/yuvrajtiwary-bitmesraece/earlybird), which sends you a Telegram alert within minutes of a matching job going live: EarlyBird finds the job, and Fledgling gets you ready for its interview.
+
+[![CI](https://github.com/yuvrajtiwary-bitmesraece/fledgling/actions/workflows/ci.yml/badge.svg)](https://github.com/yuvrajtiwary-bitmesraece/fledgling/actions/workflows/ci.yml)
+[![Verdict](https://github.com/yuvrajtiwary-bitmesraece/fledgling/actions/workflows/verdict.yml/badge.svg)](https://github.com/yuvrajtiwary-bitmesraece/fledgling/actions/workflows/verdict.yml)
+[![CodeQL](https://github.com/yuvrajtiwary-bitmesraece/fledgling/actions/workflows/codeql.yml/badge.svg)](https://github.com/yuvrajtiwary-bitmesraece/fledgling/actions/workflows/codeql.yml)
+[![Latest release](https://img.shields.io/github/v/release/yuvrajtiwary-bitmesraece/fledgling?sort=semver)](https://github.com/yuvrajtiwary-bitmesraece/fledgling/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![Go 1.27](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)](verdict/)
 
 **Live demo:** [ai-mock-interview-dev2.vercel.app](https://ai-mock-interview-dev2.vercel.app/)
 
-![AI Mock Interview: practice interviews, get instant AI feedback](docs/images/social-card.png)
+![Fledgling: practice interviews, get instant AI feedback](docs/images/social-card.png)
 
 ## Contents
 
@@ -119,8 +121,8 @@ The browser never talks to the database or Gemini directly and never sees their 
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview.git
-cd AI-Mock-Interview
+git clone https://github.com/yuvrajtiwary-bitmesraece/fledgling.git
+cd fledgling
 npm install
 
 # 2. Configure environment variables
@@ -138,7 +140,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Deploy your own
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyuvrajtiwary-bitmesraece%2FAI-Mock-Interview&env=NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,CLERK_SECRET_KEY,DATABASE_URL,GEMINI_API_KEY&envDescription=Clerk%20keys%2C%20a%20Neon%20Postgres%20URL%20and%20a%20Gemini%20API%20key&envLink=https%3A%2F%2Fgithub.com%2Fyuvrajtiwary-bitmesraece%2FAI-Mock-Interview%2Fblob%2Fmain%2F.env.example)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyuvrajtiwary-bitmesraece%2Ffledgling&env=NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,CLERK_SECRET_KEY,DATABASE_URL,GEMINI_API_KEY&envDescription=Clerk%20keys%2C%20a%20Neon%20Postgres%20URL%20and%20a%20Gemini%20API%20key&envLink=https%3A%2F%2Fgithub.com%2Fyuvrajtiwary-bitmesraece%2Ffledgling%2Fblob%2Fmain%2F.env.example)
 
 Run `npm run db:migrate` against your database once before the first deploy.
 
@@ -250,10 +252,10 @@ Ideas for future versions. [Contributions are welcome](CONTRIBUTING.md):
 Contributions are welcome: bug reports, feature ideas, documentation fixes and pull requests.
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, branch naming, database migrations and commit style.
-- Look for issues labeled [`good first issue`](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/labels/good%20first%20issue).
+- Look for issues labeled [`good first issue`](https://github.com/yuvrajtiwary-bitmesraece/fledgling/labels/good%20first%20issue).
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
 
-This project follows [Semantic Versioning](https://semver.org). Each version is published on the [Releases](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/releases) page.
+This project follows [Semantic Versioning](https://semver.org). Each version is published on the [Releases](https://github.com/yuvrajtiwary-bitmesraece/fledgling/releases) page.
 
 ## Acknowledgements
 

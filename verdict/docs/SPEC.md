@@ -1,6 +1,6 @@
 # Verdict: sandboxed code judge — spec v1
 
-Verdict compiles and runs untrusted code against test cases and returns a verdict (Accepted, Wrong Answer, Time Limit Exceeded and so on). It powers the coding round in AI Mock Interview.
+Verdict compiles and runs untrusted code against test cases and returns a verdict (Accepted, Wrong Answer, Time Limit Exceeded and so on). It powers the coding round in Fledgling.
 
 This file is the source of truth. If the code and this spec disagree, change one of them on purpose and record why in `docs/DESIGN.md`.
 
@@ -17,7 +17,7 @@ Not in v1: custom checkers, interactive problems, multi-file projects, a browser
 ## 2. Architecture
 
 ```
-AI Mock Interview server --HTTPS + API key--> cmd/api
+Fledgling server --HTTPS + API key--> cmd/api
 cmd/api --XADD--> Redis Stream verdict:jobs --XREADGROUP--> cmd/worker (N goroutines)
 cmd/worker --> one sandbox container per submission; cmd/runner inside it runs each test
 cmd/worker --> result in Redis hash verdict:sub:{id} (TTL 24 h) <-- cmd/api serves status
@@ -133,7 +133,7 @@ problems/{slug}/gen/               test generator
 - **D.** Escape suite, rate limits, backpressure and metrics. A README with an architecture diagram, curl examples and a threat model (what Verdict defends against and what it doesn't).
 - **E.** Later, on the Linux server: gVisor, a warm pool of sandboxes, and k6 numbers.
 
-## 11. Coding round in AI Mock Interview (Next.js side)
+## 11. Coding round in Fledgling (Next.js side)
 
 - Flow: the user picks a difficulty, the server fetches a problem from Verdict, and the page shows the statement and samples, a Monaco editor (`@monaco-editor/react`), a language picker with starter code, a 45-minute timer, **Run** (samples) and **Submit** (all tests). Render statements with a sanitizing Markdown renderer.
 - Every Verdict call goes through server actions or route handlers using `VERDICT_URL` and `VERDICT_API_KEY`. The browser never sees the key or hidden tests. Poll status every second for up to 60 seconds.

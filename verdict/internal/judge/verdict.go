@@ -3,7 +3,7 @@ package judge
 import (
 	"fmt"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/protocol"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/protocol"
 )
 
 // Verdict is the outcome of one test or of a whole submission.

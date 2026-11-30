@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/protocol"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/protocol"
 )
 
 // The test binary doubles as the shim and as helper processes.

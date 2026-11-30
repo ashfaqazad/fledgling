@@ -40,7 +40,7 @@ export function pageMetadata({ path, title, description = SITE.description }) {
 export const NOINDEX = { index: false, follow: true };
 
 /** When each legal page last changed (YYYY-MM-DD): shown on the page and sent in the sitemap. */
-export const LEGAL_UPDATED = { privacy: "2026-11-22", terms: "2026-11-22" };
+export const LEGAL_UPDATED = { privacy: "2026-11-30", terms: "2026-11-30" };
 
 /** "2026-11-22" -> "22 November 2026". */
 export function formatDate(isoDate) {
@@ -94,6 +94,7 @@ export function homeStructuredData(siteUrl, faqs = []) {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: SITE.name,
+      alternateName: [`${SITE.name} AI Mock Interview`, SITE.formerName],
       description: SITE.description,
       inLanguage: "en",
       publisher: { "@id": author["@id"] },
@@ -102,6 +103,7 @@ export function homeStructuredData(siteUrl, faqs = []) {
       "@type": "WebApplication",
       "@id": `${siteUrl}/#app`,
       name: SITE.name,
+      alternateName: SITE.formerName,
       url: siteUrl,
       description: SITE.description,
       image: `${siteUrl}/opengraph-image`,

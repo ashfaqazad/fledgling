@@ -1,5 +1,5 @@
 {
-  "name": "ai-mock-interview",
+  "name": "fledgling",
   "version": "1.2.0",
   "private": true,
   "description": "Practice job interviews with an AI interviewer: tailored questions, spoken or typed answers, and instant feedback.",
@@ -7,10 +7,10 @@
   "homepage": "https://ai-mock-interview-dev2.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview.git"
+    "url": "git+https://github.com/yuvrajtiwary-bitmesraece/fledgling.git"
   },
   "bugs": {
-    "url": "https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/issues"
+    "url": "https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues"
   },
   "scripts": {
     "dev": "next dev",

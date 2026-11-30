@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Bird, Github } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
 import { SITE } from "@/utils/site";
@@ -38,6 +38,8 @@ const COLUMNS = [
 ];
 
 const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" };
+const PILL =
+  "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-foreground/85 transition-colors duration-300 hover:border-white/20 hover:text-foreground";
 
 /** A footer link: external sites open in a new tab, app pages load in full (see AppLink). */
 function LinkTag({ link, ...props }) {
@@ -54,13 +56,16 @@ export function SiteFooter() {
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Rehearse real interviews with an AI interviewer and get specific, scored feedback on every answer. Free and open source.
           </p>
-          <Link
-            href={SITE.repoUrl}
-            {...EXTERNAL}
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-foreground/85 transition-colors duration-300 hover:border-white/20 hover:text-foreground"
-          >
-            <Github className="h-3.5 w-3.5" aria-hidden="true" /> Star on GitHub
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link href={SITE.repoUrl} {...EXTERNAL} className={PILL}>
+              <Github className="h-3.5 w-3.5" aria-hidden="true" /> Star on GitHub
+            </Link>
+            {/* The sibling project: EarlyBird finds the job, Fledgling gets you ready for its interview. */}
+            <Link href={SITE.sibling.url} {...EXTERNAL} className={PILL}>
+              <Bird className="h-3.5 w-3.5" aria-hidden="true" /> {SITE.sibling.name}: {SITE.sibling.pitch}
+              <ArrowUpRight className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
@@ -102,9 +107,9 @@ export function SiteFooter() {
 
       <p
         aria-hidden="true"
-        className="pointer-events-none select-none whitespace-nowrap text-center font-serif text-[13vw] italic leading-[0.8] text-white/[0.035] xl:text-[10.5rem]"
+        className="pointer-events-none select-none whitespace-nowrap text-center font-serif text-[22vw] italic leading-[0.8] text-white/[0.035] xl:text-[17rem]"
       >
-        AI Mock Interview
+        {SITE.name}
       </p>
     </footer>
   );

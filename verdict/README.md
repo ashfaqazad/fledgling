@@ -1,6 +1,6 @@
 # Verdict
 
-Verdict is a sandboxed code judge written in Go. It compiles untrusted code, runs it against test cases inside locked-down Docker containers and returns a verdict: Accepted, Wrong Answer, Time Limit Exceeded and so on. It will power the coding round of [AI Mock Interview](../README.md).
+Verdict is a sandboxed code judge written in Go. It compiles untrusted code, runs it against test cases inside locked-down Docker containers and returns a verdict: Accepted, Wrong Answer, Time Limit Exceeded and so on. It will power the coding round of [Fledgling](../README.md).
 
 **Status: Stage A of 5.** The runner, the C++17 sandbox and the `verdictctl` development CLI work end to end, with one problem in the bank. Next come the HTTP API, the Redis queue and the worker (Stage B), then Python, Java and the full problem bank (Stage C). The [spec](docs/SPEC.md) describes every stage, and the [design notes](docs/DESIGN.md) explain the decisions behind the code.
 

@@ -5,6 +5,10 @@ import { dark } from "@clerk/themes";
 // app/globals.css.
 const clerkAppearance = {
   baseTheme: dark,
+  // The Fledgling logo set in the Clerk dashboard brands Clerk's emails and
+  // hosted pages. Our pages already show the wordmark next to the card, so the
+  // card itself doesn't repeat it.
+  layout: { logoPlacement: "none" },
   variables: {
     colorPrimary: "#ff813d",
     colorPrimaryForeground: "#141014",

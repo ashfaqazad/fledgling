@@ -10,7 +10,7 @@ Only the latest release receives security fixes.
 
 Report vulnerabilities privately through GitHub:
 **Security tab → Report a vulnerability**
-([direct link](https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/security/advisories/new)).
+([direct link](https://github.com/yuvrajtiwary-bitmesraece/fledgling/security/advisories/new)).
 
 Please include:
 

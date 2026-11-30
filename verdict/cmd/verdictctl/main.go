@@ -22,9 +22,9 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/judge"
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/problems"
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/sandbox"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/judge"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/problems"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/sandbox"
 )
 
 const usage = `verdictctl judges code locally, in the same sandbox the worker uses.

@@ -4,7 +4,7 @@ import { SITE } from "@/utils/site";
 export default function manifest() {
   return {
     name: SITE.name,
-    short_name: "Mock Interview",
+    short_name: SITE.name,
     description: SITE.description,
     id: "/",
     start_url: "/dashboard",
