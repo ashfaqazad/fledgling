@@ -5,7 +5,7 @@ import { SITE } from "@/utils/site";
 export const metadata = pageMetadata({
   path: "/privacy",
   title: "Privacy policy",
-  description: "What AI Mock Interview stores, what it never stores, and how to export or delete your data.",
+  description: "What Fledgling stores, what it never stores, and how to export or delete your data.",
 });
 
 export default function PrivacyPage() {
@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <PageTitle title="Privacy policy" updated={LEGAL_UPDATED.privacy} />
 
       <P>
-        AI Mock Interview is a free, open-source tool for practicing job interviews. This page explains what data the app handles, why, and the
+        Fledgling is a free, open-source tool for practicing job interviews. This page explains what data the app handles, why, and the
         choices you have. It describes the app as built in its <A href={SITE.repoUrl}>public source code</A>.
       </P>
 

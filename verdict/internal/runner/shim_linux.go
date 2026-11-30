@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"syscall"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/protocol"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/protocol"
 )
 
 // ShimArg as argv[1] makes the runner binary act as the shim.

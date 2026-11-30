@@ -586,7 +586,7 @@ export async function exportMyData() {
       })),
     }));
 
-    return { success: true, data: { exportedAt: new Date().toISOString(), app: "AI Mock Interview", interviews } };
+    return { success: true, data: { exportedAt: new Date().toISOString(), app: "Fledgling", interviews } };
   });
 }
 

@@ -1,4 +1,4 @@
-module github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict
+module github.com/yuvrajtiwary-bitmesraece/fledgling/verdict
 
 go 1.27.0
 

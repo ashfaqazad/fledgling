@@ -1,6 +1,6 @@
 # Plans
 
-AI Mock Interview is free. This page describes the plans for what comes next. Only Free exists today: nothing is for sale, and there is no checkout or payment anywhere in the app. The landing page shows the other plans as "Coming soon" and "Planned", without prices.
+Fledgling is free. This page describes the plans for what comes next. Only Free exists today: nothing is for sale, and there is no checkout or payment anywhere in the app. The landing page shows the other plans as "Coming soon" and "Planned", without prices.
 
 | | Free | Pro | Campus |
 | --- | --- | --- | --- |

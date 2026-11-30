@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **AI Mock Interview is now Fledgling**, the sibling of [EarlyBird](https://github.com/yuvrajtiwary-bitmesraece/earlybird): EarlyBird finds the job, and Fledgling gets you ready for its interview. The repository is now `yuvrajtiwary-bitmesraece/fledgling` (old links redirect), and the website, link previews and app name use the new name. The live URL is unchanged, and the footer links to EarlyBird.
 - The home page title and description lead with what people search for: free AI mock interviews. The hero says "AI mock interviews", and the FAQ starts with "What is an AI mock interview?". Sign-in and sign-up are kept out of search results and the sitemap, and the sitemap gives the legal pages their real last-updated dates instead of the build time.
 - **A complete redesign, "Ember".** It brings a new logo and app icons, a warm ember-on-black palette, Geist with Instrument Serif accents, and a floating header with a mobile menu. The landing page is new: a product preview, a grid of feature cards, the plans and an FAQ with smooth accordions. Every app screen is restyled too.
 - Motion stays light: each section fades up once, the first time it scrolls into view, and looping decorations pause while they're off screen. Nothing blurs what's behind it, so scrolling stays smooth, and everything respects the reduced-motion setting.
@@ -253,8 +254,8 @@ First stable release. This release moves all data access to the server, patches 
 - Dashboard listing past interviews, with the option to delete them.
 - Authentication with Clerk.
 
-[Unreleased]: https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/compare/v1.2.0...HEAD
-[1.2.0]: https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/compare/v0.1.0...v1.0.0
-[0.1.0]: https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/releases/tag/v0.1.0
+[Unreleased]: https://github.com/yuvrajtiwary-bitmesraece/fledgling/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/yuvrajtiwary-bitmesraece/fledgling/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/yuvrajtiwary-bitmesraece/fledgling/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/yuvrajtiwary-bitmesraece/fledgling/compare/v0.1.0...v1.0.0
+[0.1.0]: https://github.com/yuvrajtiwary-bitmesraece/fledgling/releases/tag/v0.1.0

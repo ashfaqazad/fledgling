@@ -19,8 +19,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/problems"
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/sandbox"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/problems"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/sandbox"
 )
 
 func TestIntegrationCpp(t *testing.T) {

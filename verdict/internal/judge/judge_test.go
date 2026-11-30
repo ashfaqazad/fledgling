@@ -15,9 +15,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/problems"
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/protocol"
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/sandbox"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/problems"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/protocol"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/sandbox"
 )
 
 // addProblem writes a problem whose answer is the sum of the numbers in the

@@ -47,7 +47,7 @@ export function ExportButton() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `ai-mock-interview-data-${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = `fledgling-data-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       URL.revokeObjectURL(url);
       toast.success(`Exported ${result.data.interviews.length} interviews.`);

@@ -3,7 +3,7 @@ package judge
 import (
 	"testing"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/protocol"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/protocol"
 )
 
 func TestClassify(t *testing.T) {

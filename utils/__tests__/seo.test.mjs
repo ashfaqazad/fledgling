@@ -91,6 +91,11 @@ describe("homeStructuredData", () => {
     assert.equal(byType.Person.name, SITE.author.name);
   });
 
+  it("keeps the former name as an alternate name, so searches for it still match", () => {
+    assert.ok(byType.WebSite.alternateName.includes(SITE.formerName));
+    assert.equal(byType.WebApplication.alternateName, SITE.formerName);
+  });
+
   it("includes the FAQ as questions and answers", () => {
     assert.deepEqual(byType.FAQPage.mainEntity, [{ "@type": "Question", name: "Is it free?", acceptedAnswer: { "@type": "Answer", text: "Yes." } }]);
   });

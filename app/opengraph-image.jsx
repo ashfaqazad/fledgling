@@ -39,7 +39,7 @@ export default async function OpengraphImage() {
   const [semibold, regular, serif] = await Promise.all([
     loadFont("Geist", "wght@600", sansText),
     loadFont("Geist", "wght@400", sansText),
-    loadFont("Instrument+Serif", "ital@1", "before Interview"),
+    loadFont("Instrument+Serif", "ital@1", `before ${SITE.name}`),
   ]);
   const fonts = [
     semibold && { name: "Geist", data: semibold, weight: 600, style: "normal" },
@@ -67,10 +67,8 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <img src={logoSrc} width={56} height={56} alt="" />
-          <div style={{ display: "flex", alignItems: "baseline", gap: 10, fontSize: 32, fontWeight: 600, letterSpacing: -0.6 }}>
-            <span>AI Mock</span>
-            <span style={{ fontFamily: serifFamily, fontStyle: "italic", fontWeight: 400, fontSize: 38, letterSpacing: 0 }}>Interview</span>
-          </div>
+          {/* The wordmark, as in components/brand/Logo.jsx: the name in the serif italic. */}
+          <span style={{ fontFamily: serifFamily, fontStyle: "italic", fontWeight: 400, fontSize: 46, lineHeight: 1 }}>{SITE.name}</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.02 }}>

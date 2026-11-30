@@ -4,15 +4,26 @@
  */
 
 export const SITE = {
-  name: "AI Mock Interview",
+  name: "Fledgling",
   // The home page title is "name · tagline": keep it within about 60 characters, where Google cuts titles off.
-  tagline: "Free interview practice with AI feedback",
+  // The name doesn't say what the app does, so the tagline has to: it carries the search phrase.
+  tagline: "Free AI mock interviews with instant feedback",
+  // The name until November 2026, still in the live URL: sent to search engines as an alternate name.
+  formerName: "AI Mock Interview",
   // Search results show about 155 characters of a description.
   description:
     "Free AI mock interviews for any role. Get questions tailored to your resume, answer out loud or by typing, and get scored feedback on every answer.",
-  repoUrl: "https://github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview",
+  repoUrl: "https://github.com/yuvrajtiwary-bitmesraece/fledgling",
   author: { name: "Yuvraj Tiwary", url: "https://github.com/yuvrajtiwary-bitmesraece" },
+  // The sibling project: EarlyBird finds the job, Fledgling gets you ready for its interview.
+  sibling: {
+    name: "EarlyBird",
+    pitch: "job alerts",
+    url: "https://earlybird-22ht.onrender.com",
+    repoUrl: "https://github.com/yuvrajtiwary-bitmesraece/earlybird",
+  },
   keywords: [
+    "Fledgling",
     "AI mock interview",
     "mock interview",
     "free mock interview",

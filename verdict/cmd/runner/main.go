@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/yuvrajtiwary-bitmesraece/AI-Mock-Interview/verdict/internal/runner"
+	"github.com/yuvrajtiwary-bitmesraece/fledgling/verdict/internal/runner"
 )
 
 func main() {
