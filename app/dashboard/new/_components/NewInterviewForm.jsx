@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { actionErrorMessage, classifyActionError, toastActionError } from "@/lib/action-error";
 import { useDraft, writeDraft } from "@/lib/drafts";
+import { initialFormValues } from "@/utils/prefill";
 import { cn } from "@/lib/utils";
 import {
   DIFFICULTIES,
@@ -115,25 +116,32 @@ function progressMessages(values, hasResume) {
  * The new-interview form. What's typed is kept as a draft (lib/drafts.js), so
  * a reload or a discarded tab doesn't lose a pasted job description.
  * `requestedType` comes from a ?type= link and wins over the draft's type.
+ * `prefill` comes from ?role=&company=&skills= (utils/prefill.js) and replaces
+ * the draft's job, keeping its settings.
  */
-export default function NewInterviewForm({ defaultQuestionCount, requestedType = null, remainingToday }) {
+export default function NewInterviewForm({ defaultQuestionCount, requestedType = null, prefill = {}, remainingToday }) {
   const router = useRouter();
   const fileInputRef = useRef(null);
   const draft = useDraft(DRAFT_KEY);
   // null = untouched: show the defaults with the saved draft on top.
   const [edited, setEdited] = useState(null);
-  const values = edited ?? {
-    jobPosition: "",
-    company: "",
-    techStacks: "",
-    jobDescription: "",
-    jobExperience: "",
-    interviewType: "technical",
-    difficulty: "medium",
-    questionCount: defaultQuestionCount,
-    ...validDraft(draft),
-    ...(requestedType ? { interviewType: requestedType } : {}),
-  };
+  const values =
+    edited ??
+    initialFormValues({
+      defaults: {
+        jobPosition: "",
+        company: "",
+        techStacks: "",
+        jobDescription: "",
+        jobExperience: "",
+        interviewType: "technical",
+        difficulty: "medium",
+        questionCount: defaultQuestionCount,
+      },
+      draft: validDraft(draft),
+      prefill,
+      requestedType,
+    });
   const setValues = (changes) => setEdited((current) => ({ ...(current ?? values), ...changes }));
   const [resume, setResume] = useState(null);
   const [dragging, setDragging] = useState(false);

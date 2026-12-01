@@ -1,6 +1,7 @@
 import { Accent, PageHeader } from "@/components/ui/page-header";
 import { getViewer } from "@/utils/auth";
 import { QUESTION_COUNT, isInterviewType } from "@/utils/interview-options";
+import { prefillFromLink } from "@/utils/prefill";
 import { getUsageToday } from "@/utils/usage";
 
 import NewInterviewForm from "./_components/NewInterviewForm";
@@ -14,7 +15,8 @@ function defaultQuestionCount() {
 }
 
 export default async function NewInterviewPage({ searchParams }) {
-  const { type } = await searchParams;
+  // ?role=&company=&skills= prefill the job, for example from an EarlyBird alert's Mock interview button.
+  const { type, role, company, skills } = await searchParams;
   const viewer = await getViewer();
 
   // How many interviews are left today. Not critical, so a failure just hides it.
@@ -43,6 +45,7 @@ export default async function NewInterviewPage({ searchParams }) {
       <NewInterviewForm
         defaultQuestionCount={defaultQuestionCount()}
         requestedType={isInterviewType(type) ? type : null}
+        prefill={prefillFromLink({ role, company, skills })}
         remainingToday={remaining}
       />
     </div>
