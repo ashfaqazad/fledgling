@@ -68,9 +68,6 @@ export function NewQuestionsButton({ mockId, resumeUsed = false }) {
     try {
       const result = await newQuestions(mockId);
       if (result?.success) {
-        toast.success(
-          resumeUsed ? "New questions are ready. Your resume isn't stored, so these aren't based on it." : "New questions are ready."
-        );
         startNavigationProgress();
         router.push(`/dashboard/interview/${result.mockId}`);
         return; // keep the loading state until the next page loads
@@ -83,7 +80,12 @@ export function NewQuestionsButton({ mockId, resumeUsed = false }) {
   };
 
   return (
-    <Button type="button" variant="glass" onClick={create} disabled={pending} title="Same role and settings, a fresh set of questions">
+    <Button type="button" variant="glass" onClick={create} disabled={pending} title={
+        resumeUsed
+          ? "Same role and settings, a fresh set of questions. Your resume isn't stored, so they won't be based on it."
+          : "Same role and settings, a fresh set of questions"
+      }
+    >
       {pending ? (
         <>
           <LoaderCircle className="animate-spin" /> Writing new questions…

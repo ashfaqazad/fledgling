@@ -47,10 +47,7 @@ export default function InterviewList({ initialInterviews }) {
     setRemoved((current) => new Set(current).add(interview.mockId));
     try {
       const result = await deleteInterview(interview.mockId);
-      if (result?.success) {
-        toast.success(`Deleted "${interview.jobPosition}".`);
-        return;
-      }
+      if (result?.success) return; // the card is already gone
       toast.error(result?.error ?? "Could not delete the interview.");
     } catch (error) {
       toastActionError(error, "Could not delete the interview. Please try again.");

@@ -167,10 +167,10 @@ export default function NewInterviewForm({ defaultQuestionCount, requestedType =
   const update = (name) => (event) => setValues({ [name]: event.target.value });
 
   const applyTemplate = (template) => {
-    const { name, ...fields } = template;
+    const fields = { ...template };
+    delete fields.name; // the template's label, not a form field
     setValues(fields);
     setError("");
-    toast.success(`Filled in "${name}". Adjust anything you like.`);
   };
 
   const chooseResume = (file) => {
@@ -212,7 +212,6 @@ export default function NewInterviewForm({ defaultQuestionCount, requestedType =
       const result = await createInterview(formData);
       if (result?.success) {
         writeDraft(DRAFT_KEY, null);
-        toast.success("Your interview is ready.");
         startNavigationProgress();
         router.push(`/dashboard/interview/${result.mockId}`);
         return; // keep the loading state until the next page loads

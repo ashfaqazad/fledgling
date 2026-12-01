@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Quieter screens.** No more green pop-ups after creating, deleting, exporting or filling in something: the page already shows the result. Error messages, and the notice when a recording reaches its five-minute limit, still appear. The dashboard header shows the Fledgling name next to the logo on phones too.
 - **AI Mock Interview is now Fledgling**, the sibling of [EarlyBird](https://github.com/yuvrajtiwary-bitmesraece/earlybird): EarlyBird finds the job, and Fledgling gets you ready for its interview. The repository is now `yuvrajtiwary-bitmesraece/fledgling` (old links redirect), and the website, link previews and app name use the new name. The live URL is unchanged, and the footer links to EarlyBird.
 - The home page title and description lead with what people search for: free AI mock interviews. The hero says "AI mock interviews", and the FAQ starts with "What is an AI mock interview?". Sign-in and sign-up are kept out of search results and the sitemap, and the sitemap gives the legal pages their real last-updated dates instead of the build time.
 - **A complete redesign, "Ember".** It brings a new logo and app icons, a warm ember-on-black palette, Geist with Instrument Serif accents, and a floating header with a mobile menu. The landing page is new: a product preview, a grid of feature cards, the plans and an FAQ with smooth accordions. Every app screen is restyled too.
