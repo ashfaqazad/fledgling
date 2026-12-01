@@ -139,7 +139,9 @@ export const TEMPLATES = [
   },
 ];
 
-const LIMITS = { jobPosition: 120, company: 120, techStacks: 500, jobDescription: 5000 };
+/** The longest each text field may be; also the cut for prefilled values (utils/prefill.js). */
+export const FIELD_LIMITS = { jobPosition: 120, company: 120, techStacks: 500, jobDescription: 5000 };
+const LIMITS = FIELD_LIMITS;
 
 function text(value) {
   return typeof value === "string" ? value.trim() : "";
