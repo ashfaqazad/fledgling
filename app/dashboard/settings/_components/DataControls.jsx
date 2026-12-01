@@ -50,7 +50,6 @@ export function ExportButton() {
       link.download = `fledgling-data-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       URL.revokeObjectURL(url);
-      toast.success(`Exported ${result.data.interviews.length} interviews.`);
     } catch (error) {
       toastActionError(error, "Could not export your data. Please try again.");
     } finally {
@@ -77,7 +76,6 @@ export function DeleteAllButton() {
     try {
       const result = await deleteMyData(confirmation);
       if (result?.success) {
-        toast.success(`Deleted ${result.deletedInterviews} ${result.deletedInterviews === 1 ? "interview" : "interviews"} and all related data.`);
         setOpen(false);
         startNavigationProgress();
         router.push("/dashboard");
