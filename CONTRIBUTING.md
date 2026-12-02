@@ -4,9 +4,29 @@ Thanks for taking the time to contribute! This document explains how changes mov
 
 By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Contributions are accepted under the project's [MIT License](LICENSE).
 
+## Your first contribution
+
+1. **Pick an issue.** [Start here](https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues/56) lists every open issue by size and setup. The labels help too:
+
+   | Label | Means |
+   | ----- | ----- |
+   | `good first issue` | Scoped for a first pull request: it names the files to change and what "done" looks like |
+   | `no setup needed` | Works with `npm install` alone: no API keys or database |
+   | `difficulty: easy`, `medium`, `hard` | Roughly a few hours, a day, or a few days of work |
+   | `help wanted` | A bigger piece where a hand is especially welcome |
+
+2. **Claim it** with a comment on the issue, and you'll be assigned so nobody else starts the same work. Please take one issue at a time. An assigned issue with no activity for a week may be offered to someone else.
+3. **Open a pull request early** if you'd like feedback: draft pull requests are welcome. Questions are welcome too, in a comment on the issue.
+
 ## Development setup
 
-See [Getting started in the README](README.md#getting-started) for prerequisites, environment variables and how to run the app locally.
+See [Getting started in the README](README.md#getting-started) for prerequisites, environment variables and how to run the app locally. You don't always need every service:
+
+| You're working on | You need |
+| ----------------- | -------- |
+| Pure functions and their tests (`utils/`, `lib/`) | `npm install`, then `npm test` |
+| Public pages (home, privacy, terms) | `npm install`, a `.env.local` with the placeholder values from [`.github/workflows/ci.yml`](.github/workflows/ci.yml), then `npm run dev` |
+| Signed-in pages (dashboard, interviews, reports) | Free Clerk, Neon and Gemini keys, set up as in [Getting started](README.md#getting-started) |
 
 ## Workflow
 
