@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Looking for something to work on?
+    url: https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues/56
+    about: Start here lists every open issue by size and setup, and explains how to claim one.
   - name: Report a security vulnerability
     url: https://github.com/yuvrajtiwary-bitmesraece/fledgling/security/advisories/new
     about: Please report security issues privately, not as a public issue.

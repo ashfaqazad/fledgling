@@ -11,8 +11,12 @@ A fledgling is a young bird practicing to fly, and this is where you practice be
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![Go 1.27](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)](verdict/)
+[![Good first issues](https://img.shields.io/github/issues/yuvrajtiwary-bitmesraece/fledgling/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues/56)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
 **Live demo:** [ai-mock-interview-dev2.vercel.app](https://ai-mock-interview-dev2.vercel.app/)
+
+**Want to contribute?** [Start here](https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues/56): every open issue sorted by size, and several need no API keys at all.
 
 ![Fledgling: practice interviews, get instant AI feedback](docs/images/social-card.png)
 
@@ -243,16 +247,17 @@ Ideas for future versions. [Contributions are welcome](CONTRIBUTING.md):
 - Follow-up questions that react to your answer, like a real interviewer
 - A coding round with an in-browser editor, judged by [Verdict](verdict/) (in progress)
 - Pro and Campus plans: coding rounds, AI review of your code, core CS packs and a dashboard for placement cells. Nothing is for sale yet; see [docs/PLANS.md](docs/PLANS.md)
-- Interviews in more languages
-- End-to-end tests with Playwright
+- Interviews in more languages ([#27](https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues/27))
+- End-to-end tests with Playwright ([#26](https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues/26))
 - Shareable report links
 
 ## Contributing
 
-Contributions are welcome: bug reports, feature ideas, documentation fixes and pull requests.
+Contributions are welcome: bug reports, feature ideas, documentation fixes and pull requests. You don't need to know the whole codebase to start.
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, branch naming, database migrations and commit style.
-- Look for issues labeled [`good first issue`](https://github.com/yuvrajtiwary-bitmesraece/fledgling/labels/good%20first%20issue).
+- **New here?** [Start here](https://github.com/yuvrajtiwary-bitmesraece/fledgling/issues/56) lists every open issue with its size, the setup it needs and what you'll work with.
+- Issues labeled [`no setup needed`](https://github.com/yuvrajtiwary-bitmesraece/fledgling/labels/no%20setup%20needed) run with `npm install` alone: no API keys or database. Each [`good first issue`](https://github.com/yuvrajtiwary-bitmesraece/fledgling/labels/good%20first%20issue) names the files to change and what "done" looks like.
+- Comment on an issue to claim it, then read [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, branch naming, database migrations and commit style.
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 This project follows [Semantic Versioning](https://semver.org). Each version is published on the [Releases](https://github.com/yuvrajtiwary-bitmesraece/fledgling/releases) page.
