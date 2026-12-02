@@ -1,4 +1,4 @@
-import { formatDisplayDate } from "@/utils/dates";
+import { formatDay } from "@/utils/dates";
 
 // A one-hue ramp in the brand orange: more practice is brighter. Days without
 // practice use a neutral step.
@@ -15,7 +15,7 @@ function cellColor(count) {
 }
 
 function describe({ day, count }) {
-  const date = formatDisplayDate(new Date(`${day}T00:00:00Z`));
+  const date = formatDay(day);
   return `${count === 0 ? "No answers" : `${count} ${count === 1 ? "answer" : "answers"}`} on ${date}`;
 }
 

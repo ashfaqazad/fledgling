@@ -9,13 +9,14 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/utils";
 import { getViewer } from "@/utils/auth";
-import { formatDisplayDate, getCreatedDate } from "@/utils/dates";
+import { createdDay, formatDay } from "@/utils/dates";
 import { difficultyLabel, interviewTypeLabel } from "@/utils/interview-options";
 import { getOwnedInterviewWithAnswers, waitForReport } from "@/utils/queries";
 import { parseInterviewQuestions } from "@/utils/questions";
 import { parseRating } from "@/utils/rating";
 import { answersSignature, latestAnswersByIndex, normalizeReview, reportWaitMs, summarizeAnswers } from "@/utils/report";
 import { formatDuration } from "@/utils/speech";
+import { getTimeZone } from "@/utils/time-zone";
 
 import AiReport from "./_components/AiReport";
 import { NewQuestionsButton, PrintButton, RetakeButton } from "./_components/ReportActions";
@@ -148,7 +149,7 @@ export default async function InterviewReportPage({ params }) {
   const { interviewId } = await params;
 
   // 404 for interviews that don't exist or belong to someone else.
-  const { interview, answers } = await getOwnedInterviewWithAnswers(await getViewer(), interviewId);
+  const [{ interview, answers }, timeZone] = await Promise.all([getOwnedInterviewWithAnswers(await getViewer(), interviewId), getTimeZone()]);
   if (!interview) notFound();
 
   const questions = parseInterviewQuestions(interview.jsonMockResp);
@@ -193,7 +194,7 @@ export default async function InterviewReportPage({ params }) {
       <div className="flex flex-wrap gap-2 pb-4">
         <Badge variant="primary">{interviewTypeLabel(interview.interviewType)}</Badge>
         <Badge>{difficultyLabel(interview.difficulty)}</Badge>
-        <Badge>{formatDisplayDate(getCreatedDate(interview))}</Badge>
+        <Badge>{formatDay(createdDay(interview, timeZone))}</Badge>
       </div>
 
       {rows.length === 0 ? (

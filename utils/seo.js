@@ -40,7 +40,7 @@ export function pageMetadata({ path, title, description = SITE.description }) {
 export const NOINDEX = { index: false, follow: true };
 
 /** When each legal page last changed (YYYY-MM-DD): shown on the page and sent in the sitemap. */
-export const LEGAL_UPDATED = { privacy: "2026-11-30", terms: "2026-11-30" };
+export const LEGAL_UPDATED = { privacy: "2026-12-02", terms: "2026-11-30" };
 
 /** "2026-11-22" -> "22 November 2026". */
 export function formatDate(isoDate) {

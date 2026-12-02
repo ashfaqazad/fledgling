@@ -14,10 +14,11 @@ const BAR_COUNT = 18;
  * and never recorded; the mic is released when the test stops.
  */
 export function MicCheck() {
-  const [status, setStatus] = useState("idle"); // idle | listening | denied | unsupported
+  const [status, setStatus] = useState("idle"); // idle | starting | listening | denied | failed | unsupported
   const [lit, setLit] = useState(0); // how many level bars are lit
   const [heard, setHeard] = useState(false);
   const stopRef = useRef(null);
+  const mountedRef = useRef(true);
 
   const stop = () => {
     stopRef.current?.();
@@ -27,13 +28,22 @@ export function MicCheck() {
   };
 
   const start = async () => {
+    if (status === "starting" || status === "listening") return;
     if (!navigator.mediaDevices?.getUserMedia || typeof AudioContext === "undefined") {
       setStatus("unsupported");
       return;
     }
+    setStatus("starting");
+    let stream;
+    let context;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const context = new AudioContext();
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Left while the permission prompt was open: release it straight away.
+      if (!mountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      context = new AudioContext();
       const analyser = context.createAnalyser();
       analyser.fftSize = 1024;
       context.createMediaStreamSource(stream).connect(analyser);
@@ -71,18 +81,29 @@ export function MicCheck() {
         context.close();
       };
       setStatus("listening");
-    } catch {
-      setStatus("denied");
+    } catch (error) {
+      // Access may have been granted before something else failed: never leave the microphone on.
+      stream?.getTracks().forEach((track) => track.stop());
+      context?.close();
+      setStatus(error?.name === "NotAllowedError" || error?.name === "SecurityError" ? "denied" : "failed");
     }
   };
 
   // Release the microphone when leaving the page.
-  useEffect(() => () => stopRef.current?.(), []);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      stopRef.current?.();
+    };
+  }, []);
 
   const message = {
     idle: heard ? "Your microphone works." : "Check that your voice is picked up before you start.",
+    starting: "Waiting for access to your microphone…",
     listening: heard ? "We can hear you. Your microphone works." : "Say something…",
     denied: "Microphone access was blocked. Allow it in your browser's site settings, then try again.",
+    failed: "Couldn't start your microphone. Check that one is connected and not in use by another app, then try again.",
     unsupported: "This browser can't access a microphone.",
   }[status];
 
@@ -107,7 +128,7 @@ export function MicCheck() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p
           aria-live="polite"
-          className={cn("text-sm", status === "denied" || status === "unsupported" ? "text-red-300" : heard ? "text-emerald-300" : "text-muted-foreground")}
+          className={cn("text-sm", status === "denied" || status === "failed" || status === "unsupported" ? "text-red-300" : heard ? "text-emerald-300" : "text-muted-foreground")}
         >
           {message}
         </p>
@@ -116,7 +137,7 @@ export function MicCheck() {
             <MicOff /> Stop test
           </Button>
         ) : (
-          <Button type="button" variant="glass" size="sm" onClick={start}>
+          <Button type="button" variant="glass" size="sm" onClick={start} disabled={status === "starting"}>
             <Mic /> Test microphone
           </Button>
         )}

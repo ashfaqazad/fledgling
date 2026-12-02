@@ -7,6 +7,7 @@ import { getViewer } from "@/utils/auth";
 import { INTERVIEW_TYPES, TEMPLATES } from "@/utils/interview-options";
 import { buildProgress, suggestNextSteps } from "@/utils/progress";
 import { getDashboardRows } from "@/utils/queries";
+import { getTimeZone } from "@/utils/time-zone";
 
 import ActivityHeatmap from "./_components/ActivityHeatmap";
 import InterviewList from "./_components/InterviewList";
@@ -120,8 +121,8 @@ function NextSteps({ steps }) {
 
 export default async function Dashboard() {
   const viewer = await getViewer();
-  const { interviews, answers } = await getDashboardRows(viewer);
-  const progress = buildProgress(interviews, answers);
+  const [{ interviews, answers }, timeZone] = await Promise.all([getDashboardRows(viewer), getTimeZone()]);
+  const progress = buildProgress(interviews, answers, { timeZone });
   const { totals } = progress;
   const hasSkills = Object.values(progress.skills).some(Number.isFinite);
   const nextSteps = suggestNextSteps(progress, Object.keys(INTERVIEW_TYPES));

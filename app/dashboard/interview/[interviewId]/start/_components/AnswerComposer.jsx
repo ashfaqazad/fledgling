@@ -178,13 +178,20 @@ export default function AnswerComposer({ mockId, questionIndex, initialText = ""
 
   const startRecording = async () => {
     setStatus("starting");
+    let started;
     try {
-      await recorder.start();
-    } catch {
-      toast.error("Couldn't use the microphone. Allow microphone access, or type your answer instead.");
+      started = await recorder.start();
+    } catch (error) {
+      toast.error(
+        error?.name === "NotAllowedError"
+          ? "Microphone access is blocked. Allow it in your browser's site settings, or type your answer instead."
+          : "Couldn't start your microphone. Check that it's connected and not in use by another app, or type your answer instead."
+      );
       setStatus("idle");
       return;
     }
+    // Another question was opened while the browser asked for the microphone.
+    if (!started) return;
     if (livePreview) {
       preview.replaceTranscript("");
       preview.start();
