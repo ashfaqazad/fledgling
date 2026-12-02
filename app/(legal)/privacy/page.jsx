@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           and the generated questions and model answers.
         </li>
         <li>
-          <strong>Your answers.</strong> The text of each answer (typed, or transcribed by your browser), the AI scores and feedback, and delivery
+          <strong>Your answers.</strong> The text of each answer (typed, or transcribed from your recording), the AI scores and feedback, and delivery
           statistics such as speaking time and words per minute.
         </li>
         <li>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
           <strong>Neon</strong>: the Postgres database, hosted on AWS in the United States.
         </li>
         <li>
-          <strong>Google</strong>: the Gemini API, for questions, feedback and reports.
+          <strong>Google</strong>: the Gemini API, for questions, transcripts, feedback and reports.
         </li>
         <li>
           <strong>Vercel</strong>: hosting. Vercel Web Analytics and Speed Insights record anonymous page views and performance data without
@@ -79,14 +79,20 @@ export default function PrivacyPage() {
       </List>
 
       <H2>Cookies</H2>
-      <P>The app only uses the essential cookies Clerk sets to keep you signed in. There are no advertising or tracking cookies.</P>
+      <P>
+        The app only uses the essential cookies Clerk sets to keep you signed in, and one that stores your time zone (such as Asia/Kolkata), so
+        the dashboard shows dates and streaks on your own calendar. There are no advertising or tracking cookies.
+      </P>
 
       <H2>Keeping and deleting your data</H2>
       <P>Your data is kept until you delete it. You can:</P>
       <List>
         <li>delete any single interview from your dashboard,</li>
         <li>download all of your data as a JSON file from Settings,</li>
-        <li>delete all of your interviews, answers and usage records from Settings,</li>
+        <li>
+          delete all of your interviews and answers from Settings, along with your usage records from earlier days (today&apos;s stay until
+          midnight UTC, so the daily limits still apply),
+        </li>
         <li>delete your account from Settings, under Manage account.</li>
       </List>
       <P>

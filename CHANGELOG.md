@@ -42,6 +42,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Dates follow your own day, not UTC.** Interview dates, the report date, the score trend, the activity grid and the practice streak counted days in UTC, so practice late at night in India, or in the evening in the Americas, landed on the wrong day. The browser now tells the server its time zone in a cookie, and the dashboard counts days on your calendar. Interviews from before 1.1 only stored a day and keep it ([utils/dates.js](utils/dates.js)).
+- **Deleting all your data no longer resets the daily AI limits.** It deleted today's usage counts too, so the limits that keep the shared Gemini quota (and the free site) going could be reset at will. Today's counts now stay until the day ends; earlier days are still deleted.
+- **The microphone is always released.** It stayed on if you opened another question while the browser was still asking for microphone access, or if recording failed after access was granted. A stray "five-minute limit" notice could also appear minutes later. The microphone check now tells a blocked microphone apart from a missing or busy one, and can't be started twice at once.
+- **Download my data** works in Safari and older Firefox: the file's address was withdrawn before the download could start.
+- The privacy policy mentions the time zone cookie and that today's usage counts are kept, and says recordings are transcribed by Gemini, not by the browser.
 - The dashboard says "1 question answered" instead of "1 questions answered".
 - Tapping a text field no longer zooms the page on iPhones: fields use 16px text on phones, Clerk's included. Hover effects no longer stick after a tap on touch screens.
 - Pages no longer crash on the next click after Chrome's Translate or a browser extension has changed their text.

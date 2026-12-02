@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { formatDisplayDate } from "@/utils/dates";
+import { formatDay } from "@/utils/dates";
 
 // Series colour: the brand orange (--ember-2), about 8:1 against the dark card,
 // well above the 3:1 a chart line needs.
@@ -13,7 +13,8 @@ const HEIGHT = 220;
 const MARGIN = { top: 16, right: 40, bottom: 28, left: 28 };
 const TICKS = [0, 1, 2, 3, 4, 5];
 
-const shortDate = (iso) => (iso ? formatDisplayDate(new Date(iso)) : "");
+// `day` is the "YYYY-MM-DD" day the interview was created, in the viewer's time zone.
+const shortDate = (day) => (day ? formatDay(day) : "");
 
 /**
  * Average score per interview over time (one series, so no legend: the card
@@ -96,11 +97,11 @@ export default function ScoreTrendChart({ points }) {
             </text>
 
             <text x={x(0)} y={HEIGHT - 6} textAnchor={points.length === 1 ? "middle" : "start"} className="fill-muted-foreground text-[11px]">
-              {shortDate(points[0].date)}
+              {shortDate(points[0].day)}
             </text>
             {points.length > 1 && (
               <text x={x(last)} y={HEIGHT - 6} textAnchor="end" className="fill-muted-foreground text-[11px]">
-                {shortDate(points[last].date)}
+                {shortDate(points[last].day)}
               </text>
             )}
           </svg>
@@ -129,7 +130,7 @@ export default function ScoreTrendChart({ points }) {
               <span className="text-xs font-normal text-muted-foreground"> / 5</span>
             </p>
             <p className="truncate text-xs text-foreground/80">{point.label}</p>
-            <p className="text-xs text-muted-foreground">{shortDate(point.date)}</p>
+            <p className="text-xs text-muted-foreground">{shortDate(point.day)}</p>
           </div>
         )}
       </div>
@@ -147,7 +148,7 @@ export default function ScoreTrendChart({ points }) {
           <tbody className="tabular-nums">
             {points.map((row) => (
               <tr key={row.id} className="border-t border-white/5">
-                <td className="py-1.5 text-muted-foreground">{shortDate(row.date)}</td>
+                <td className="py-1.5 text-muted-foreground">{shortDate(row.day)}</td>
                 <td className="py-1.5">{row.label}</td>
                 <td className="py-1.5 text-right">{row.score.toFixed(1)}</td>
               </tr>

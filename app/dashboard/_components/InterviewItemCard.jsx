@@ -16,7 +16,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { formatDisplayDate } from "@/utils/dates";
+import { formatDay } from "@/utils/dates";
 import { difficultyLabel, interviewTypeLabel } from "@/utils/interview-options";
 
 /**
@@ -31,7 +31,7 @@ export default function InterviewItemCard({ interview, onDelete }) {
   const base = `/dashboard/interview/${mockId}`;
   const finished = questionCount > 0 && answeredCount >= questionCount;
   const progress = questionCount ? (answeredCount / questionCount) * 100 : 0;
-  const created = formatDisplayDate(interview.createdOn ? new Date(interview.createdOn) : null);
+  const created = formatDay(interview.createdDay); // already in the viewer's time zone
   const years = `${interview.jobExperience} ${interview.jobExperience === "1" ? "year" : "years"}`;
 
   const remove = () => {

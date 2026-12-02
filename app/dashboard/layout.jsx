@@ -1,4 +1,5 @@
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { TimeZoneSync } from "@/components/site/TimeZoneSync";
 
 import Header from "./_components/Header";
 
@@ -16,6 +17,7 @@ export const metadata = {
 export default function DashboardLayout({ children }) {
   return (
     <AuthProvider>
+      <TimeZoneSync />
       <div className="min-h-dvh">
         <Header />
         <main id="main" className="container pb-24 pt-28 sm:pt-32 print:pt-0">

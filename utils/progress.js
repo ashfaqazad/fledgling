@@ -1,10 +1,12 @@
 /**
  * Progress statistics for the dashboard: totals, score trend, skills,
- * practice activity and streaks. Days are UTC days ("YYYY-MM-DD").
+ * practice activity and streaks. Days are "YYYY-MM-DD" calendar days in the
+ * viewer's time zone (utils/dates.js), so practice at 1 AM or 11 PM counts
+ * for the day it was on the viewer's clock.
  * Pure module, covered by unit tests.
  */
 
-import { getCreatedDate } from "./dates.js";
+import { createdDay, dayIn, getCreatedDate } from "./dates.js";
 import { utcDay } from "./limits.js";
 import { parseInterviewQuestions } from "./questions.js";
 import { averageRating, parseRating } from "./rating.js";
@@ -62,9 +64,10 @@ export function activityGrid(countsByDay, { weeks = 12, today = utcDay() } = {})
  * Everything the dashboard shows, from the user's interviews and answers.
  * `interviews` need mockId, jsonMockResp and creation fields; `answers` need
  * mockIdRef, rating, analysis and creation fields. Answers are expected
- * oldest first; only the latest answer per question counts.
+ * oldest first; only the latest answer per question counts. `timeZone` is
+ * the viewer's (an IANA name), and `today` defaults to today there.
  */
-export function buildProgress(interviews, answers, { today = utcDay() } = {}) {
+export function buildProgress(interviews, answers, { timeZone = "UTC", today = dayIn(new Date(), timeZone) } = {}) {
   // Latest answer per interview question (re-answering replaces the old one).
   const latest = new Map();
   for (const answer of answers) {
@@ -91,6 +94,7 @@ export function buildProgress(interviews, answers, { today = utcDay() } = {}) {
       jobExperience: interview.jobExperience,
       resumeUsed: Boolean(interview.resumeUsed),
       createdOn: created ? created.toISOString() : null,
+      createdDay: createdDay(interview, timeZone),
       questionCount: parseInterviewQuestions(interview.jsonMockResp).length,
       answeredCount: rows.length,
       score: averageRating(rows.map((row) => parseRating(row.rating))),
@@ -102,7 +106,7 @@ export function buildProgress(interviews, answers, { today = utcDay() } = {}) {
     .filter((card) => card.score !== null)
     .sort((a, b) => (a.createdOn ?? "").localeCompare(b.createdOn ?? ""))
     .slice(-12)
-    .map((card) => ({ id: card.mockId, label: card.jobPosition, date: card.createdOn, score: Math.round(card.score * 10) / 10 }));
+    .map((card) => ({ id: card.mockId, label: card.jobPosition, day: card.createdDay, score: Math.round(card.score * 10) / 10 }));
 
   const skills = {};
   for (const { key } of CRITERIA) {
@@ -112,9 +116,8 @@ export function buildProgress(interviews, answers, { today = utcDay() } = {}) {
 
   const countsByDay = new Map();
   for (const answer of current) {
-    const created = getCreatedDate(answer);
-    if (!created) continue;
-    const day = utcDay(created);
+    const day = createdDay(answer, timeZone);
+    if (!day) continue;
     countsByDay.set(day, (countsByDay.get(day) ?? 0) + 1);
   }
   const activeDays = new Set(countsByDay.keys());

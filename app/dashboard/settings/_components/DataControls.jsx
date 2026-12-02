@@ -48,8 +48,11 @@ export function ExportButton() {
       const link = document.createElement("a");
       link.href = url;
       link.download = `fledgling-data-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.append(link);
       link.click();
-      URL.revokeObjectURL(url);
+      link.remove();
+      // Revoking the URL straight away can cancel the download in some browsers (Safari, older Firefox).
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (error) {
       toastActionError(error, "Could not export your data. Please try again.");
     } finally {
@@ -64,7 +67,7 @@ export function ExportButton() {
   );
 }
 
-/** Deletes all interviews, answers and usage records after typing DELETE. */
+/** Deletes all interviews and answers (and past usage records) after typing DELETE. */
 export function DeleteAllButton() {
   const router = useRouter();
   const [open, setOpen] = useState(false);

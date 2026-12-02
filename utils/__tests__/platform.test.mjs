@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import { formatDisplayDate, getCreatedDate, parseLegacyDate, toLegacyDateString } from "../dates.js";
+import { createdDay, dayIn, formatDay, formatDisplayDate, getCreatedDate, parseLegacyDate, toLegacyDateString, validTimeZone } from "../dates.js";
 import { DEFAULT_DAILY_LIMITS, getDailyLimit, limitReachedMessage, utcDay } from "../limits.js";
 import { orderByCooldown, parseModelList } from "../models.js";
 import { buildAnswerReviewPrompt, buildQuestionsPrompt, sanitizeForPrompt } from "../prompts.js";
@@ -143,6 +143,37 @@ describe("dates", () => {
   it("formats display dates", () => {
     assert.equal(formatDisplayDate(new Date(Date.UTC(2026, 10, 21))), "21 Nov 2026");
     assert.equal(formatDisplayDate(null), "Unknown date");
+  });
+});
+
+describe("days in the viewer's time zone", () => {
+  it("accepts real time zones and rejects anything else", () => {
+    assert.equal(validTimeZone("Asia/Kolkata"), "Asia/Kolkata");
+    assert.equal(validTimeZone("UTC"), "UTC");
+    for (const value of ["Mars/Olympus", "", null, undefined, 42, `Asia/${"x".repeat(60)}`]) {
+      assert.equal(validTimeZone(value), null, String(value));
+    }
+  });
+
+  it("finds the calendar day of a moment in a time zone", () => {
+    const lateNightInIndia = new Date("2026-12-02T20:00:00Z"); // 1:30 AM on 3 December in India
+    assert.equal(dayIn(lateNightInIndia, "Asia/Kolkata"), "2026-12-03");
+    assert.equal(dayIn(lateNightInIndia, "UTC"), "2026-12-02");
+    const eveningInCalifornia = new Date("2026-12-03T03:00:00Z"); // 7 PM on 2 December in California
+    assert.equal(dayIn(eveningInCalifornia, "America/Los_Angeles"), "2026-12-02");
+  });
+
+  it("gives a row's creation day in the viewer's time zone, and keeps the day of rows from before 1.1", () => {
+    assert.equal(createdDay({ createdOn: "2026-12-02T20:00:00Z" }, "Asia/Kolkata"), "2026-12-03");
+    assert.equal(createdDay({ createdAt: "24-06-2026" }, "America/Los_Angeles"), "2026-06-24");
+    assert.equal(createdDay({ createdOn: "not a date", createdAt: "24-06-2026" }, "Asia/Kolkata"), "2026-06-24");
+    assert.equal(createdDay({}), null);
+  });
+
+  it("formats a day", () => {
+    assert.equal(formatDay("2026-12-03"), "3 Dec 2026");
+    assert.equal(formatDay(null), "Unknown date");
+    assert.equal(formatDay("03-12-2026"), "Unknown date");
   });
 });
 

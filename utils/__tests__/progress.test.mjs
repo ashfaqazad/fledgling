@@ -82,6 +82,28 @@ describe("buildProgress", () => {
     assert.equal(progress.totals.longestStreak, 1);
   });
 
+  it("counts days on the viewer's calendar, not in UTC", () => {
+    // 1:30 AM on 22 November in India is still 21 November in UTC.
+    const lateNight = [{ mockId: "n", jobPosition: "Night owl", jobExperience: "0", jsonMockResp: questions(1), createdOn: "2026-11-21T20:00:00Z" }];
+    const answer = [{ mockIdRef: "n", questionIndex: 0, question: "Q1", rating: "4", createdOn: "2026-11-21T20:05:00Z" }];
+    const cell = (result, day) => result.activity.flat().find((item) => item.day === day);
+
+    const india = buildProgress(lateNight, answer, { timeZone: "Asia/Kolkata", today: "2026-11-22" });
+    assert.equal(india.cards[0].createdDay, "2026-11-22");
+    assert.equal(india.trend[0].day, "2026-11-22");
+    assert.equal(cell(india, "2026-11-22").count, 1);
+    assert.equal(india.totals.currentStreak, 1);
+
+    const utc = buildProgress(lateNight, answer, { timeZone: "UTC", today: "2026-11-22" });
+    assert.equal(utc.cards[0].createdDay, "2026-11-21");
+    assert.equal(cell(utc, "2026-11-21").count, 1);
+  });
+
+  it("keeps the day of interviews from before 1.1 in any time zone", () => {
+    const california = buildProgress(interviews, answers, { timeZone: "America/Los_Angeles", today: "2026-11-21" });
+    assert.equal(california.cards.find((card) => card.mockId === "a").createdDay, "2026-11-10");
+  });
+
   it("handles a brand-new user", () => {
     const empty = buildProgress([], [], { today: "2026-11-21" });
     assert.equal(empty.totals.interviews, 0);

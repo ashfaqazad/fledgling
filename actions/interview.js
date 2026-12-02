@@ -14,7 +14,7 @@
  */
 
 import { randomUUID } from "node:crypto";
-import { and, eq, inArray, or } from "drizzle-orm";
+import { and, eq, inArray, lt, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 
@@ -24,7 +24,7 @@ import { getDb } from "@/utils/db";
 import { readAudio } from "@/utils/audio";
 import { aiErrorMessage, generateJson, transcribeAudio } from "@/utils/gemini";
 import { QUESTION_COUNT, parseInterviewSettings } from "@/utils/interview-options";
-import { limitReachedMessage } from "@/utils/limits";
+import { limitReachedMessage, utcDay } from "@/utils/limits";
 import {
   FEEDBACK_SCHEMA,
   INTERVIEWER_SYSTEM_PROMPT,
@@ -591,9 +591,10 @@ export async function exportMyData() {
 }
 
 /**
- * Permanently deletes every interview, answer and usage record of the
- * signed-in user. `confirmation` must be the word DELETE, so a stray
- * request can't wipe an account. The Clerk account itself is managed by Clerk.
+ * Permanently deletes every interview and answer of the signed-in user, and
+ * their usage records from earlier days. `confirmation` must be the word
+ * DELETE, so a stray request can't wipe an account. The Clerk account itself
+ * is managed by Clerk.
  */
 export async function deleteMyData(confirmation) {
   return guard("deleteMyData", async () => {
@@ -605,7 +606,9 @@ export async function deleteMyData(confirmation) {
     const owned = await db.select({ mockId: MockInterview.mockId }).from(MockInterview).where(ownedBy(viewer));
     const mockIds = owned.map((row) => row.mockId);
 
-    const statements = [db.delete(UsageCounter).where(eq(UsageCounter.userId, viewer.id))];
+    // Today's usage counts stay until the day is over (they hold only numbers):
+    // deleting everything must not reset the daily AI limits.
+    const statements = [db.delete(UsageCounter).where(and(eq(UsageCounter.userId, viewer.id), lt(UsageCounter.day, utcDay())))];
     if (mockIds.length > 0) {
       statements.unshift(
         db.delete(UserAnswer).where(inArray(UserAnswer.mockIdRef, mockIds)),
