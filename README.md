@@ -184,6 +184,8 @@ Run `npm run db:migrate` against your database once before the first deploy.
 
 ## Project structure
 
+For a walkthrough of how one interview moves through these files, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ```
 actions/interview.js     Server actions: create, new questions, answer, report, retake, delete, export (auth, ownership, limits)
 app/
